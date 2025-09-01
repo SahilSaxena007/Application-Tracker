@@ -12,9 +12,23 @@ router.get("/", async (_, res) => {
 
 // Add new company
 router.post("/", async (req, res) => {
-  const company = await prisma.company.create({ data: req.body });
-  res.json(company);
+  try {
+    const { tier, ...rest } = req.body;
+
+    const company = await prisma.company.create({
+      data: {
+        ...rest,
+        tier: Number(tier),   // 👈 force conversion
+      },
+    });
+
+    res.json(company);
+  } catch (err: any) {
+    console.error(err);
+    res.status(400).json({ error: err.message });
+  }
 });
+
 
 // Autocomplete (scrapes Trackr)
 router.get("/autocomplete", async (req, res) => {
