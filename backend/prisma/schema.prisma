@@ -1,0 +1,28 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Company {
+  id           Int      @id @default(autoincrement())
+  name         String
+  role         String
+  tier         Int
+  salaryRange  String?
+  reputation   Int?
+  techGrowth   String?
+  difficulty   String?
+  currentOffer Boolean  @default(false)
+  offerCompare String?
+  status       String
+  openingDate  String?   // keep as String, scraper gives "01 Sep 25"
+  closingDate  String?
+  notes        String?
+  link         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

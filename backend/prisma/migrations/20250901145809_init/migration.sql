@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Company" ALTER COLUMN "openingDate" SET DATA TYPE TEXT,
+ALTER COLUMN "closingDate" SET DATA TYPE TEXT;
